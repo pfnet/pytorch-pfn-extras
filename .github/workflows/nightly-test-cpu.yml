@@ -9,6 +9,9 @@ on:
         description: 'Commit or branch to test (e.g., refs/pull/1234/merge)'
         type: string
 
+permissions:
+  contents: read
+
 jobs:
   nightly-test:
     runs-on: ubuntu-22.04
@@ -21,6 +24,7 @@ jobs:
       with:
         ref: ${{ inputs.ref || github.ref }}
         submodules: recursive
+        persist-credentials: false
 
     - name: Setup Python
       uses: actions/setup-python@v5
