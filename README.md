@@ -64,6 +64,12 @@ Before making a contribution, please confirm that:
 - Code is covered by unit tests.
 - API is maintainable.
 
+The actions used by the GitHub workflows are locked in `.github/workflows/actions.lock`.
+When you add or change a `uses:` line, regenerate the lockfile with the
+[actions-lock extension](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies)
+(`gh extension install github/gh-actions-lock`, then `gh actions-lock` at the repository root)
+and commit it with the change, so the lockfile keeps covering every action the workflows run.
+
 ## License
 
 MIT License
